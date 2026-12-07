@@ -1,0 +1,584 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard SIAKAD Mini</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    @media (min-width: 992px) {
+      .sidebar {
+        top: 4.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar bg-primary sticky-top" data-bs-theme="dark">
+    <div class="container-fluid">
+      <button class="btn btn-outline-light btn-sm d-lg-none me-2"
+        type="button" data-bs-toggle="offcanvas"
+        data-bs-target="#sidebar">
+        Menu
+      </button>
+
+      <a class="navbar-brand me-auto" href="#">SIAKAD Mini</a>
+      <span class="navbar-text small">Admin Prodi</span>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <div class="row">
+
+      <!-- Sidebar -->
+      <aside class="col-lg-2 p-0 border-end bg-body-tertiary">
+        <div class="offcanvas-lg offcanvas-start sticky-lg-top sidebar"
+          tabindex="-1" id="sidebar">
+
+          <div class="offcanvas-header">
+            <h2 class="offcanvas-title h5">SIAKAD Mini</h2>
+            <button type="button" class="btn-close"
+              data-bs-dismiss="offcanvas"></button>
+          </div>
+
+          <div class="offcanvas-body p-lg-3">
+            <nav class="nav nav-pills flex-column w-100">
+              <a class="nav-link active" href="index.html">Dashboard</a>
+              <a class="nav-link" href="mahasiswa.html">Mahasiswa</a>
+              <a class="nav-link" href="#">Nilai</a>
+            </nav>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Konten Utama -->
+      <main class="col-lg-10 px-md-4 py-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h1 class="h3">Dashboard</h1>
+            <p class="text-secondary">Ringkasan data mahasiswa</p>
+          </div>
+
+          <button class="btn btn-primary btn-sm"
+            data-bs-toggle="modal"
+            data-bs-target="#modalTambah">
+            Tambah Mahasiswa
+          </button>
+        </div>
+
+        <!-- Card Ringkasan -->
+        <div class="row row-cols-1 row-cols-md-3 g-3 mb-4">
+
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h2 class="h6 text-secondary">Aktif</h2>
+                <p class="fs-3 fw-bold mb-0" id="jumlahAktif">0</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h2 class="h6 text-secondary">Cuti</h2>
+                <p class="fs-3 fw-bold mb-0" id="jumlahCuti">0</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h2 class="h6 text-secondary">Non-aktif</h2>
+                <p class="fs-3 fw-bold mb-0" id="jumlahNonaktif">0</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="alert alert-info alert-dismissible fade show">
+          Batas pembaruan status mahasiswa: 30 November.
+          <button type="button" class="btn-close"
+            data-bs-dismiss="alert"></button>
+        </div>
+
+        <!-- Card Mahasiswa Terbaru -->
+        <div class="card mb-4">
+          <div class="card-header bg-white">
+            <h2 class="h5 mb-0">Mahasiswa Terbaru</h2>
+          </div>
+
+          <div class="card-body">
+            <div class="row g-3" id="daftarTerbaru">
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabel Mahasiswa -->
+        <div class="card">
+          <div class="card-header bg-white">
+            <h2 class="h5 mb-0">Data Mahasiswa</h2>
+          </div>
+
+          <div class="card-body">
+
+            <!-- Pencarian -->
+            <div class="row g-3 mb-3">
+
+              <div class="col-md-7">
+                <label for="cari" class="form-label">
+                  Cari NIM atau Nama
+                </label>
+                <input type="search" id="cari"
+                  class="form-control"
+                  placeholder="Masukkan NIM atau nama">
+              </div>
+
+              <!-- Filter Status -->
+              <div class="col-md-5">
+                <label for="filterStatus" class="form-label">
+                  Filter Status
+                </label>
+
+                <select id="filterStatus" class="form-select">
+                  <option value="">Semua Status</option>
+                  <option value="Aktif">Aktif</option>
+                  <option value="Cuti">Cuti</option>
+                  <option value="Non-aktif">Non-aktif</option>
+                </select>
+              </div>
+
+            </div>
+
+            <p id="infoCari" class="small text-secondary"></p>
+
+            <div class="table-responsive">
+              <table class="table table-hover align-middle" id="tabelMhs">
+
+                <thead class="table-light">
+                  <tr>
+                    <th>NIM</th>
+                    <th>Nama</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr>
+                    <td>2310010001</td>
+                    <th>Rina Aulia</th>
+                    <td><span class="badge text-bg-success">Aktif</span></td>
+                    <td>
+                      <button class="btn btn-outline-primary btn-sm tombol-detail"
+                        data-nim="2310010001">Detail</button>
+
+                      <button class="btn btn-outline-danger btn-sm tombol-hapus"
+                        data-nama="Rina Aulia">Hapus</button>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>2310010002</td>
+                    <th>Fajar Nugroho</th>
+                    <td><span class="badge text-bg-warning">Cuti</span></td>
+                    <td>
+                      <button class="btn btn-outline-primary btn-sm tombol-detail"
+                        data-nim="2310010002">Detail</button>
+
+                      <button class="btn btn-outline-danger btn-sm tombol-hapus"
+                        data-nama="Fajar Nugroho">Hapus</button>
+                    </td>
+                  </tr>
+                </tbody>
+
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Tambah Mahasiswa -->
+  <div class="modal fade" id="modalTambah" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h2 class="modal-title fs-5">Tambah Mahasiswa</h2>
+          <button type="button" class="btn-close"
+            data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+
+          <div id="alertForm" class="alert alert-danger d-none"></div>
+
+          <form id="formTambah">
+
+            <label for="inNim" class="form-label">NIM</label>
+            <input type="text" id="inNim"
+              class="form-control mb-3" required>
+
+            <label for="inNama" class="form-label">Nama Lengkap</label>
+            <input type="text" id="inNama"
+              class="form-control mb-3" required>
+
+            <label for="inStatus" class="form-label">Status</label>
+            <select id="inStatus" class="form-select">
+              <option>Aktif</option>
+              <option>Cuti</option>
+              <option>Non-aktif</option>
+            </select>
+
+          </form>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-secondary"
+            data-bs-dismiss="modal">Batal</button>
+
+          <button type="submit" form="formTambah"
+            class="btn btn-primary">Simpan</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Detail -->
+  <div class="modal fade" id="modalDetail" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h2 class="modal-title fs-5">Detail Mahasiswa</h2>
+          <button type="button" class="btn-close"
+            data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <p><strong>NIM:</strong> <span id="detailNim"></span></p>
+          <p><strong>Nama:</strong> <span id="detailNama"></span></p>
+          <p><strong>Status:</strong> <span id="detailStatus"></span></p>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-secondary"
+            data-bs-dismiss="modal">Tutup</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Hapus -->
+  <div class="modal fade" id="modalHapus" tabindex="-1">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h2 class="modal-title fs-5">Konfirmasi Hapus</h2>
+          <button type="button" class="btn-close"
+            data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          Hapus data <strong id="namaHapus"></strong>?
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-secondary"
+            data-bs-dismiss="modal">Batal</button>
+
+          <button class="btn btn-danger" id="btnYaHapus">
+            Ya, Hapus
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="toastInfo" class="toast">
+      <div class="toast-header">
+        <strong class="me-auto">SIAKAD Mini</strong>
+        <button type="button" class="btn-close"
+          data-bs-dismiss="toast"></button>
+      </div>
+      <div class="toast-body" id="isiToast"></div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const tbody = document.querySelector('#tabelMhs tbody');
+    const cari = document.getElementById('cari');
+    const filterStatus = document.getElementById('filterStatus');
+
+    let barisTarget = null;
+
+    // Membuat elemen HTML
+    function buatElemen(tag, teks) {
+      const elemen = document.createElement(tag);
+      elemen.textContent = teks;
+      return elemen;
+    }
+
+    // Notifikasi
+    function tampilkanToast(pesan) {
+      document.getElementById('isiToast').textContent = pesan;
+
+      bootstrap.Toast.getOrCreateInstance(
+        document.getElementById('toastInfo')
+      ).show();
+    }
+
+    // Mengambil status mahasiswa
+    function ambilStatus(tr) {
+      return tr.cells[2].textContent.trim();
+    }
+
+    // Pencarian NIM, nama, dan filter status
+    function saring() {
+      const kata = cari.value.toLowerCase().trim();
+      const status = filterStatus.value;
+      const semua = [...tbody.rows];
+
+      let jumlah = 0;
+
+      semua.forEach((tr) => {
+        const cocokTeks = tr.textContent.toLowerCase().includes(kata);
+        const cocokStatus = status === '' || ambilStatus(tr) === status;
+
+        const tampil = cocokTeks && cocokStatus;
+
+        tr.classList.toggle('d-none', !tampil);
+
+        if (tampil) jumlah++;
+      });
+
+      document.getElementById('infoCari').textContent =
+        `${jumlah} dari ${semua.length} mahasiswa ditampilkan`;
+    }
+
+    cari.addEventListener('input', saring);
+    filterStatus.addEventListener('change', saring);
+
+    // Menghitung jumlah mahasiswa
+    function perbaruiRingkasan() {
+      let aktif = 0;
+      let cuti = 0;
+      let nonaktif = 0;
+
+      [...tbody.rows].forEach((tr) => {
+        const status = ambilStatus(tr);
+
+        if (status === 'Aktif') aktif++;
+        else if (status === 'Cuti') cuti++;
+        else if (status === 'Non-aktif') nonaktif++;
+      });
+
+      document.getElementById('jumlahAktif').textContent = aktif;
+      document.getElementById('jumlahCuti').textContent = cuti;
+      document.getElementById('jumlahNonaktif').textContent = nonaktif;
+    }
+
+    // Menampilkan mahasiswa terbaru
+    function perbaruiMahasiswaTerbaru() {
+      const daftar = document.getElementById('daftarTerbaru');
+      daftar.replaceChildren();
+
+      [...tbody.rows].slice(0, 4).forEach((tr) => {
+        const nim = tr.cells[0].textContent.trim();
+        const nama = tr.cells[1].textContent.trim();
+        const status = ambilStatus(tr);
+
+        const col = document.createElement('div');
+        col.className = 'col-md-6';
+
+        const card = document.createElement('div');
+        card.className = 'border rounded p-3 h-100';
+
+        const judul = buatElemen('h3', nama);
+        judul.className = 'h6';
+
+        const nomor = buatElemen('p', 'NIM: ' + nim);
+        nomor.className = 'small text-secondary';
+
+        const badge = buatElemen('span', status);
+        badge.className = status === 'Aktif'
+          ? 'badge text-bg-success'
+          : status === 'Cuti'
+            ? 'badge text-bg-warning'
+            : 'badge text-bg-secondary';
+
+        const tombol = buatElemen('button', 'Detail');
+        tombol.className = 'btn btn-outline-primary btn-sm tombol-detail';
+        tombol.type = 'button';
+        tombol.dataset.nim = nim;
+
+        card.append(judul, nomor, badge,
+          document.createTextNode(' '), tombol);
+
+        col.append(card);
+        daftar.append(col);
+      });
+
+      if (tbody.rows.length === 0) {
+        daftar.append(buatElemen('p', 'Belum ada data mahasiswa.'));
+      }
+    }
+
+    // Tombol Detail
+    document.addEventListener('click', (e) => {
+      const tombol = e.target.closest('.tombol-detail');
+
+      if (!tombol) return;
+
+      const nim = tombol.dataset.nim;
+
+      const tr = [...tbody.rows].find(
+        (baris) => baris.cells[0].textContent.trim() === nim
+      );
+
+      if (!tr) return;
+
+      document.getElementById('detailNim').textContent = nim;
+      document.getElementById('detailNama').textContent = tr.cells[1].textContent;
+      document.getElementById('detailStatus').textContent = ambilStatus(tr);
+
+      bootstrap.Modal.getOrCreateInstance(
+        document.getElementById('modalDetail')
+      ).show();
+    });
+
+    // Tambah mahasiswa
+    document.getElementById('formTambah').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const nim = document.getElementById('inNim').value.trim();
+      const nama = document.getElementById('inNama').value.trim();
+      const status = document.getElementById('inStatus').value;
+      const alertForm = document.getElementById('alertForm');
+
+      // Memeriksa NIM yang sama
+      const sudahAda = [...tbody.rows].some(
+        (tr) => tr.cells[0].textContent.trim() === nim
+      );
+
+      if (sudahAda) {
+        alertForm.textContent = 'NIM sudah terdaftar!';
+        alertForm.classList.remove('d-none');
+        return;
+      }
+
+      alertForm.classList.add('d-none');
+
+      const tr = document.createElement('tr');
+
+      const tdNim = buatElemen('td', nim);
+
+      const thNama = buatElemen('th', nama);
+      thNama.scope = 'row';
+
+      const tdStatus = document.createElement('td');
+      const badge = buatElemen('span', status);
+
+      badge.className = status === 'Aktif'
+        ? 'badge text-bg-success'
+        : status === 'Cuti'
+          ? 'badge text-bg-warning'
+          : 'badge text-bg-secondary';
+
+      tdStatus.append(badge);
+
+      const tdAksi = document.createElement('td');
+
+      const btnDetail = buatElemen('button', 'Detail');
+      btnDetail.type = 'button';
+      btnDetail.className = 'btn btn-outline-primary btn-sm tombol-detail';
+      btnDetail.dataset.nim = nim;
+
+      const btnHapus = buatElemen('button', 'Hapus');
+      btnHapus.type = 'button';
+      btnHapus.className = 'btn btn-outline-danger btn-sm tombol-hapus';
+      btnHapus.dataset.nama = nama;
+
+      tdAksi.append(btnDetail, document.createTextNode(' '), btnHapus);
+
+      tr.append(tdNim, thNama, tdStatus, tdAksi);
+      tbody.prepend(tr);
+
+      e.target.reset();
+
+      bootstrap.Modal.getOrCreateInstance(
+        document.getElementById('modalTambah')
+      ).hide();
+
+      perbaruiRingkasan();
+      perbaruiMahasiswaTerbaru();
+      saring();
+
+      tampilkanToast(nama + ' berhasil ditambahkan.');
+    });
+
+    // Membuka konfirmasi hapus
+    document.addEventListener('click', (e) => {
+      const tombol = e.target.closest('.tombol-hapus');
+
+      if (!tombol) return;
+
+      barisTarget = tombol.closest('tr');
+
+      document.getElementById('namaHapus').textContent =
+        tombol.dataset.nama;
+
+      bootstrap.Modal.getOrCreateInstance(
+        document.getElementById('modalHapus')
+      ).show();
+    });
+
+    // Menghapus mahasiswa
+    document.getElementById('btnYaHapus').addEventListener('click', () => {
+      if (!barisTarget) return;
+
+      const nama = barisTarget.cells[1].textContent;
+
+      barisTarget.remove();
+      barisTarget = null;
+
+      bootstrap.Modal.getOrCreateInstance(
+        document.getElementById('modalHapus')
+      ).hide();
+
+      perbaruiRingkasan();
+      perbaruiMahasiswaTerbaru();
+      saring();
+
+      tampilkanToast('Data ' + nama + ' berhasil dihapus.');
+    });
+
+    // Menjalankan fungsi saat halaman dibuka
+    perbaruiRingkasan();
+    perbaruiMahasiswaTerbaru();
+    saring();
+
+  </script>
+
+</body>
+</html>
